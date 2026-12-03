@@ -16,6 +16,7 @@
   import { slide } from 'svelte/transition';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel';
@@ -260,7 +261,7 @@
     try {
       await client.mutation(api.posts.remove, { id: postId });
       toast.success('Post deleted successfully.');
-      goto('/forum');
+      goto(base + '/forum');
     } catch (_err) {
       toast.error('Failed to delete post.');
     } finally {
@@ -376,7 +377,8 @@
         <div class="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed py-16 text-center">
           <h3 class="text-xl font-bold">Post not found</h3>
           <p class="text-sm text-muted-foreground">The post you are looking for may have been deleted.</p>
-          <Button onclick={() => goto('/forum')} size="lg" class="font-semibold shadow-sm">Return to Feed</Button>
+          <Button onclick={() => goto(base + '/forum')} size="lg" class="font-semibold shadow-sm">Return to Feed</Button
+          >
         </div>
       {:else}
         {@const post = postQuery.data}
@@ -567,7 +569,7 @@
             </form>
           {:else}
             <div class="rounded-xl border border-dashed bg-muted/15 p-6 text-center text-sm text-muted-foreground">
-              Please <button onclick={() => goto('/login')} class="font-bold text-primary hover:underline"
+              Please <button onclick={() => goto(base + '/login')} class="font-bold text-primary hover:underline"
                 >log in</button
               > to post comments.
             </div>
@@ -848,7 +850,7 @@
           <div class="flex flex-col gap-2">
             {#each activeUsers as activeUser (activeUser.id)}
               <button
-                onclick={() => goto(`/users/${activeUser.id}`)}
+                onclick={() => goto(`${base}/users/${activeUser.id}`)}
                 class="group flex w-full items-center gap-3 rounded-lg p-1 text-left transition-all hover:bg-muted/40"
               >
                 <Avatar.Root class="h-8 w-8 border shadow-sm">

@@ -5,6 +5,8 @@
   import SunIcon from '@lucide/svelte/icons/sun';
   import { mode, toggleMode } from 'mode-watcher';
 
+  import { base } from '$app/paths';
+
   import loginImage from '$lib/assets/forgot-password-image.jpg?enhanced';
   import Blurhash from '$lib/components/ui/blurhash.svelte';
   import { Button } from '$lib/components/ui/button/index.js';
@@ -81,7 +83,7 @@
 
               <div class="mt-4 text-center text-sm">
                 {m.remember_password()}
-                <a href="/login" class="underline underline-offset-4 hover:text-primary"> {m.log_in_link()} </a>
+                <a href="{base}/login" class="underline underline-offset-4 hover:text-primary"> {m.log_in_link()} </a>
               </div>
             </FieldGroup>
           </form>
@@ -101,12 +103,12 @@
       </Card.Root>
 
       {#snippet termsLink()}
-        <a href="/disclaimer" class="underline underline-offset-4 hover:text-primary" target="_blank"
+        <a href="{base}/disclaimer" class="underline underline-offset-4 hover:text-primary" target="_blank"
           >{m.terms_of_service()}</a
         >
       {/snippet}
       {#snippet privacyLink()}
-        <a href="/disclaimer" class="underline underline-offset-4 hover:text-primary" target="_blank"
+        <a href="{base}/disclaimer" class="underline underline-offset-4 hover:text-primary" target="_blank"
           >{m.privacy_policy()}</a
         >
       {/snippet}

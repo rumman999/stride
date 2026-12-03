@@ -6,6 +6,7 @@
   import { toast } from 'svelte-sonner';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel';
@@ -80,7 +81,7 @@
       toast.success('Problem details updated successfully.', {
         description: 'Your changes to the title and description have been saved.',
       });
-      goto(`/problems/${problemId}`);
+      goto(`${base}/problems/${problemId}`);
     } catch (_err) {
       toast.error('Failed to save details.');
     } finally {
@@ -151,7 +152,7 @@
     try {
       await client.mutation(api.problems.remove, { id: problemId });
       toast.success('Problem deleted successfully.');
-      goto('/problems');
+      goto(base + '/problems');
     } catch (_err) {
       toast.error('Failed to delete problem.');
     } finally {
@@ -198,7 +199,7 @@
     >
       <h3 class="text-xl font-bold text-destructive">Permission Denied</h3>
       <p class="text-sm text-muted-foreground">You do not have permission to manage this problem.</p>
-      <Button size="sm" onclick={() => goto(`/problems/${problemId}`)}>Return to Details</Button>
+      <Button size="sm" onclick={() => goto(`${base}/problems/${problemId}`)}>Return to Details</Button>
     </div>
   {:else}
     <PageHero

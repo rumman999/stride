@@ -7,6 +7,7 @@
   import { toast } from 'svelte-sonner';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel';
@@ -64,7 +65,7 @@
       toast.success('Problem deleted successfully.', {
         description: 'This problem and all associated test cases have been removed.',
       });
-      goto('/problems');
+      goto(base + '/problems');
     } catch (_err) {
       toast.error('Failed to delete problem.');
     } finally {
@@ -80,7 +81,7 @@
       <Button
         variant="outline"
         size="sm"
-        onclick={() => goto(`/problems/${problemId}/edit`)}
+        onclick={() => goto(`${base}/problems/${problemId}/edit`)}
         class="h-8 cursor-pointer gap-1.5 text-xs font-semibold"
       >
         <Pencil class="h-3.5 w-3.5" /> Edit Problem
@@ -123,7 +124,7 @@
       <p class="text-sm text-muted-foreground">
         The problem you are looking for may have been deleted or does not exist.
       </p>
-      <Button size="sm" onclick={() => goto('/problems')}>Return to Problems</Button>
+      <Button size="sm" onclick={() => goto(base + '/problems')}>Return to Problems</Button>
     </div>
   {:else if !hasAccess}
     <div
@@ -131,7 +132,7 @@
     >
       <h3 class="text-xl font-bold text-destructive">Permission Denied</h3>
       <p class="text-sm text-muted-foreground">You do not have permission to view this problem.</p>
-      <Button size="sm" onclick={() => goto('/problems')} class="cursor-pointer">Return to Problems</Button>
+      <Button size="sm" onclick={() => goto(base + '/problems')} class="cursor-pointer">Return to Problems</Button>
     </div>
   {:else}
     {@const problem = problemQuery.data}

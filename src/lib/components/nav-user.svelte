@@ -11,6 +11,7 @@
   import { mode, toggleMode } from 'mode-watcher';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
 
   import * as Avatar from '$lib/components/ui/avatar/index.js';
   import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
@@ -25,7 +26,7 @@
 
   function handleLogout() {
     clearSession();
-    goto('/login');
+    goto(base + '/login');
   }
 
   function curtain() {
@@ -146,11 +147,11 @@
         </DropdownMenu.Label>
         <DropdownMenu.Separator />
         <DropdownMenu.Group>
-          <DropdownMenu.Item onclick={() => goto(`/users/${session.userId}`)}>
+          <DropdownMenu.Item onclick={() => goto(`${base}/users/${session.userId}`)}>
             <UserIcon />
             Profile
           </DropdownMenu.Item>
-          <DropdownMenu.Item onclick={() => goto('/settings')}>
+          <DropdownMenu.Item onclick={() => goto(base + '/settings')}>
             <SettingsIcon />
             Settings
           </DropdownMenu.Item>

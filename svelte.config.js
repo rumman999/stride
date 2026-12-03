@@ -1,6 +1,12 @@
 import { relative, sep } from 'node:path';
+import adapterStatic from '@sveltejs/adapter-static';
 import { mdsvex } from 'mdsvex';
-import adapter from 'svelte-adapter-bun';
+import adapterBun from 'svelte-adapter-bun';
+
+// Static demo build (GitHub Pages): set DEMO_STATIC=1 and optionally BASE_PATH=/repo-name.
+// Otherwise the normal Bun server adapter is used (Docker deployment).
+const isStaticDemo = process.env.DEMO_STATIC === '1';
+const basePath = isStaticDemo ? (process.env.BASE_PATH ?? '') : '';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -18,9 +24,13 @@ const config = {
     // adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
     // If your environment is not supported, or you settled on a specific environment, switch out the adapter.
     // See https://svelte.dev/docs/kit/adapters for more information about adapters.
-    adapter: adapter(),
+    adapter: isStaticDemo ? adapterStatic({ fallback: '404.html' }) : adapterBun(),
+    paths: {
+      base: basePath,
+    },
     alias: {
-      $convex: './src/convex',
+      // The demo build points $convex at an in-memory stand-in (src/lib/demo) instead of the backend.
+      $convex: isStaticDemo ? './src/lib/demo/convex' : './src/convex',
     },
   },
   preprocess: [mdsvex({ extensions: ['.svx', '.md'] })],

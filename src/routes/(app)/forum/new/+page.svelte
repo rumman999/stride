@@ -4,6 +4,7 @@
   import { slide } from 'svelte/transition';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel';
 
@@ -82,7 +83,7 @@
       });
 
       toast.success('Post created successfully.');
-      goto(`/forum/${postId}`);
+      goto(`${base}/forum/${postId}`);
     } catch (_err) {
       toast.error('Failed to create post. Please try again.');
     } finally {
@@ -164,7 +165,9 @@
 
         <!-- Form Actions -->
         <div class="flex items-center justify-end gap-3">
-          <Button type="button" variant="ghost" onclick={() => goto('/forum')} disabled={isSubmitting}>Cancel</Button>
+          <Button type="button" variant="ghost" onclick={() => goto(base + '/forum')} disabled={isSubmitting}
+            >Cancel</Button
+          >
           <Button
             type="submit"
             disabled={isSubmitting || !title.trim() || !contentMd.trim()}

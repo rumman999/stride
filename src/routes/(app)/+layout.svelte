@@ -4,6 +4,7 @@
   import { onMount } from 'svelte';
 
   import { goto, onNavigate } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
 
   import AppSidebar from '$lib/components/app-sidebar.svelte';
@@ -21,7 +22,7 @@
   onMount(() => {
     loadSession();
     const unsub = session.subscribe((s) => {
-      if (!s) goto('/login');
+      if (!s) goto(base + '/login');
     });
 
     heartbeatInterval = setInterval(() => {

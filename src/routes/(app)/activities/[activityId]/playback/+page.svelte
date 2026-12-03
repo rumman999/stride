@@ -6,6 +6,7 @@
   import { useQuery } from 'convex-svelte';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel.js';
@@ -140,7 +141,8 @@
                       size="sm"
                       variant="outline"
                       class="gap-1.5"
-                      onclick={() => goto(`/activities/${activityId}/playback/${ap.problem!._id}/${firstStudentId}`)}
+                      onclick={() =>
+                        goto(`${base}/activities/${activityId}/playback/${ap.problem!._id}/${firstStudentId}`)}
                     >
                       <CodeIcon class="size-3.5" />
                       Review

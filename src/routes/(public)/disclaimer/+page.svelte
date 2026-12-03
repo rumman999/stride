@@ -7,6 +7,8 @@
   import SunIcon from '@lucide/svelte/icons/sun';
   import { mode, toggleMode } from 'mode-watcher';
 
+  import { base } from '$app/paths';
+
   import { Badge } from '$lib/components/ui/badge/index.js';
   import { Button } from '$lib/components/ui/button/index.js';
   import * as Card from '$lib/components/ui/card/index.js';
@@ -101,12 +103,12 @@
       <Card.Footer
         class="flex flex-col items-center justify-between gap-4 border-t border-border/40 bg-secondary/15 px-6 py-6 sm:flex-row md:px-8"
       >
-        <Button variant="ghost" href="/" class="w-full rounded-full hover:bg-secondary/40 sm:w-auto">
+        <Button variant="ghost" href="{base}/" class="w-full rounded-full hover:bg-secondary/40 sm:w-auto">
           <ArrowLeftIcon class="mr-2 size-4" />
           Back to Home
         </Button>
         <Button
-          href="/login"
+          href="{base}/login"
           class="w-full rounded-full font-medium shadow-md shadow-primary/10 transition-transform hover:scale-105 active:scale-95 sm:w-auto"
         >
           Proceed to Login

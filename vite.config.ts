@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { enhancedImages } from '@sveltejs/enhanced-img';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -6,7 +7,22 @@ import { playwright } from '@vitest/browser-playwright';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { defineConfig } from 'vitest/config';
 
+// Frontend-only demo build (DEMO_STATIC=1): the `convex-svelte` client is replaced by an
+// in-memory stand-in in src/lib/demo, so no backend or database is needed. The generated
+// API import is redirected in svelte.config.js.
+const isStaticDemo = process.env.DEMO_STATIC === '1';
+
 export default defineConfig({
+  resolve: {
+    alias: isStaticDemo
+      ? [
+          {
+            find: /^convex-svelte$/,
+            replacement: fileURLToPath(new URL('./src/lib/demo/convex-shim.svelte.ts', import.meta.url)),
+          },
+        ]
+      : [],
+  },
   plugins: [
     enhancedImages(),
     tailwindcss(),

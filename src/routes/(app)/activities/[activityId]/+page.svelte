@@ -9,6 +9,7 @@
   import { toast } from 'svelte-sonner';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel.js';
@@ -27,7 +28,7 @@
   onMount(() => {
     if ($session && $session.role !== 'teacher' && $session.role !== 'admin') {
       toast.error('Only teachers and admins can view activity status.');
-      goto('/dashboard');
+      goto(base + '/dashboard');
     }
   });
 
@@ -204,7 +205,7 @@
       {#snippet actions()}
         <Button
           variant="outline"
-          onclick={() => goto(`/activities/${activityId}/playback`)}
+          onclick={() => goto(`${base}/activities/${activityId}/playback`)}
           size="lg"
           class="font-semibold"
         >
@@ -343,7 +344,10 @@
                       <Table.Cell class="p-4 text-center">
                         {#if sub}
                           {@const isAccepted = sub.judgeVerdict === 'Accepted'}
-                          <a href="/activities/{activityId}/playback/{problemId}/{student._id}" class="inline-block">
+                          <a
+                            href="{base}/activities/{activityId}/playback/{problemId}/{student._id}"
+                            class="inline-block"
+                          >
                             <Badge variant={isAccepted ? 'success' : 'destructive'} class="cursor-pointer text-xs">
                               {sub.judgeVerdict ?? 'Submitted'}
                             </Badge>

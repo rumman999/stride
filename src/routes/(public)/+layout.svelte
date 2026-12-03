@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
 
   import { locales, localizeHref } from '$lib/paraglide/runtime';
@@ -12,7 +13,7 @@
   onMount(() => {
     loadSession();
     const unsub = session.subscribe((s) => {
-      if (s) goto('/dashboard');
+      if (s) goto(base + '/dashboard');
     });
     return unsub;
   });

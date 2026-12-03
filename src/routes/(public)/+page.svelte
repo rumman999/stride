@@ -5,6 +5,8 @@
   import MonitorIcon from '@lucide/svelte/icons/monitor';
   import TerminalIcon from '@lucide/svelte/icons/terminal';
 
+  import { base } from '$app/paths';
+
   import previewImage from '$lib/assets/stride-preview.png';
   import { Badge } from '$lib/components/ui/badge';
   import { Button } from '$lib/components/ui/button';
@@ -77,7 +79,7 @@
         <div class="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button
             size="lg"
-            href="/login"
+            href="{base}/login"
             class="h-14 rounded-full px-10 text-base font-semibold shadow-lg transition-transform hover:scale-105 active:scale-95"
           >
             Get Started
@@ -181,7 +183,7 @@
             <Button
               size="lg"
               variant="secondary"
-              href="/login"
+              href="{base}/login"
               class="h-16 rounded-full px-12 text-lg font-bold shadow-xl transition-all hover:scale-105 hover:bg-pure-white hover:text-pure-black"
             >
               Get Started Now
@@ -206,11 +208,13 @@
       </p>
 
       <div class="flex gap-8">
-        <a href="/disclaimer" class="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-          >Terms</a
+        <a
+          href="{base}/disclaimer"
+          class="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Terms</a
         >
-        <a href="/disclaimer" class="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-          >Privacy</a
+        <a
+          href="{base}/disclaimer"
+          class="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Privacy</a
         >
         <a
           href="https://github.com/hamedzurat/stride/"

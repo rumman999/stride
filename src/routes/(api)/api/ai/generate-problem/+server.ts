@@ -3,11 +3,10 @@ import { json } from '@sveltejs/kit';
 import { streamObject } from 'ai';
 import { z } from 'zod';
 
-import { OPENAI_API_KEY } from '$env/static/private';
-
-const openai = createOpenAI({ apiKey: OPENAI_API_KEY });
+import { env } from '$env/dynamic/private';
 
 export async function POST({ request }) {
+  const openai = createOpenAI({ apiKey: env.OPENAI_API_KEY });
   try {
     const { prompt, currentTitle } = await request.json();
 

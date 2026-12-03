@@ -17,6 +17,7 @@
   import { fade, slide } from 'svelte/transition';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel';
 
@@ -164,7 +165,7 @@
   <!-- Wide Hero -->
   <PageHero title="Stride Community Forum" description="Discuss programming, share problems, and help your peers.">
     {#snippet actions()}
-      <Button onclick={() => goto('/forum/new')} size="lg" class="font-semibold shadow-sm">
+      <Button onclick={() => goto(base + '/forum/new')} size="lg" class="font-semibold shadow-sm">
         <Plus class="size-4" />
         Create Post
       </Button>
@@ -258,7 +259,7 @@
             icon={Sparkles}
             title="No posts found"
             description="Be the first to ask a question, start a discussion, or share some insights with the community."
-            action={{ label: 'Create Post', onclick: () => goto('/forum/new') }}
+            action={{ label: 'Create Post', onclick: () => goto(base + '/forum/new') }}
           />
         {:else}
           {#each postsQuery.data as post (post._id)}
@@ -266,7 +267,7 @@
               <div in:fade>
                 <Card.Root
                   class="group cursor-pointer overflow-hidden border-border transition-all duration-200 hover:border-primary/30 hover:shadow-sm"
-                  onclick={() => post._id && goto(`/forum/${post._id}`)}
+                  onclick={() => post._id && goto(`${base}/forum/${post._id}`)}
                 >
                   <div class="flex">
                     <!-- Vote Controller (Left panel) -->

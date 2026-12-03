@@ -13,6 +13,7 @@
   import { toast } from 'svelte-sonner';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel.js';
@@ -37,7 +38,7 @@
   onMount(() => {
     if ($session && $session.role !== 'teacher' && $session.role !== 'admin') {
       toast.error('Only teachers and admins can create activities.');
-      goto('/dashboard');
+      goto(base + '/dashboard');
     }
   });
 
@@ -222,7 +223,7 @@
       toast.success('Activity created successfully!', {
         description: `"${title.trim()}" is now scheduled for the selected section.`,
       });
-      goto(`/activities/${activityId}`);
+      goto(`${base}/activities/${activityId}`);
     } catch (_err) {
       toast.error('Failed to create activity.');
     } finally {
@@ -232,9 +233,9 @@
 
   function handleBack() {
     if (urlSectionId) {
-      goto(`/sections/${urlSectionId}`);
+      goto(`${base}/sections/${urlSectionId}`);
     } else {
-      goto('/activities');
+      goto(base + '/activities');
     }
   }
 </script>
