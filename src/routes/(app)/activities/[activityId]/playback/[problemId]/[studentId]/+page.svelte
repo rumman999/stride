@@ -16,6 +16,8 @@
   import { createHighlighter, type HighlighterCore } from 'shiki';
   import { ShikiMagicMove } from 'shiki-magic-move/svelte';
 
+  import { base } from '$app/paths';
+
   import SubmissionResultView from '$lib/components/submission-result-view.svelte';
   import { getShikiLang } from '$lib/judge0-utils';
 
@@ -521,7 +523,8 @@
             variant="outline"
             size="sm"
             disabled={!prevStudent}
-            onclick={() => prevStudent && goto(`/activities/${activityId}/playback/${problemId}/${prevStudent._id}`)}
+            onclick={() =>
+              prevStudent && goto(`${base}/activities/${activityId}/playback/${problemId}/${prevStudent._id}`)}
           >
             <ChevronLeftIcon class="mr-1 size-4" />
             Previous
@@ -555,7 +558,8 @@
             variant="outline"
             size="sm"
             disabled={!nextStudent}
-            onclick={() => nextStudent && goto(`/activities/${activityId}/playback/${problemId}/${nextStudent._id}`)}
+            onclick={() =>
+              nextStudent && goto(`${base}/activities/${activityId}/playback/${problemId}/${nextStudent._id}`)}
           >
             Next
             <ChevronRightIcon class="ml-1 size-4" />

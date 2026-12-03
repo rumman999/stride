@@ -10,6 +10,7 @@
   import { toast } from 'svelte-sonner';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel.js';
@@ -123,7 +124,7 @@
         aboutMd: aboutMd.trim() || undefined,
       });
       toast.success('Section info updated successfully.');
-      goto(`/sections/${sectionId}`);
+      goto(`${base}/sections/${sectionId}`);
     } catch (_e) {
       toast.error('Failed to update section info.');
     } finally {
@@ -211,7 +212,7 @@
     try {
       await client.mutation(api.sections.remove, { id: sectionId });
       toast.success('Section deleted successfully.');
-      goto('/sections');
+      goto(base + '/sections');
     } catch (_err) {
       toast.error('Failed to delete section.');
     } finally {
@@ -232,7 +233,7 @@
         >
       </Card.Header>
       <Card.Content class="pt-4">
-        <Button href="/sections" variant="outline" class="border-border text-xs font-semibold">
+        <Button href="{base}/sections" variant="outline" class="border-border text-xs font-semibold">
           Return to Sections List
         </Button>
       </Card.Content>
@@ -259,7 +260,7 @@
         >
       </Card.Header>
       <Card.Content class="pt-4">
-        <Button href="/sections" variant="outline" class="border-border text-xs font-semibold">
+        <Button href="{base}/sections" variant="outline" class="border-border text-xs font-semibold">
           Return to Sections
         </Button>
       </Card.Content>

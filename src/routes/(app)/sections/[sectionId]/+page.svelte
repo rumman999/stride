@@ -15,6 +15,7 @@
   import DOMPurify from 'isomorphic-dompurify';
   import { toast } from 'svelte-sonner';
 
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel.js';
@@ -282,7 +283,7 @@
         >
       </Card.Header>
       <Card.Content class="pt-4">
-        <Button href="/sections" variant="outline" class="border-border text-xs font-semibold">
+        <Button href="{base}/sections" variant="outline" class="border-border text-xs font-semibold">
           Return to Sections
         </Button>
       </Card.Content>
@@ -296,7 +297,7 @@
         >
       </Card.Header>
       <Card.Content class="pt-4">
-        <Button href="/sections" variant="outline" class="border-border text-xs font-semibold">
+        <Button href="{base}/sections" variant="outline" class="border-border text-xs font-semibold">
           Return to Sections
         </Button>
       </Card.Content>
@@ -306,7 +307,7 @@
     <PageHero title={section.name} description="Academic portal for class schedules, exams, and memberships.">
       {#snippet actions()}
         {#if userRole === 'admin'}
-          <Button href="/sections/{section._id}/edit" variant="outline" size="lg" class="font-semibold">
+          <Button href="{base}/sections/{section._id}/edit" variant="outline" size="lg" class="font-semibold">
             <Pencil class="size-4" />
             Manage Settings
           </Button>
@@ -370,7 +371,7 @@
           >
           <!-- Create Action for teachers only -->
           {#if isTeacher}
-            <Button href="/activities/new?sectionId={section._id}" size="lg" class="font-semibold">
+            <Button href="{base}/activities/new?sectionId={section._id}" size="lg" class="font-semibold">
               <Plus class="size-3.5" />
               New Activity
             </Button>
@@ -420,7 +421,7 @@
                           {activity.type}
                         </Badge>
                         {#if userRole !== 'student'}
-                          <Button href="/activities/{activity._id}" size="lg" class="font-semibold">Enter</Button>
+                          <Button href="{base}/activities/{activity._id}" size="lg" class="font-semibold">Enter</Button>
                         {/if}
                       </div>
                     </div>
@@ -470,7 +471,7 @@
                                   <div>
                                     {#if isActive}
                                       <Button
-                                        href="/activities/{activity._id}/{p.problem._id}"
+                                        href="{base}/activities/{activity._id}/{p.problem._id}"
                                         size="sm"
                                         class="font-bold"
                                       >
@@ -765,7 +766,7 @@
             <div class="grid gap-3 sm:grid-cols-2">
               {#each teachers as teacher (teacher._id)}
                 <a
-                  href="/users/{teacher._id}"
+                  href="{base}/users/{teacher._id}"
                   class="flex items-center gap-3 rounded-lg border border-border bg-card p-3 shadow-xs transition-all duration-200 hover:border-primary/30 hover:bg-muted/50"
                 >
                   <Avatar.Root class="h-9 w-9 border border-border">
@@ -799,7 +800,7 @@
             <div class="grid gap-3 sm:grid-cols-2">
               {#each students as student (student._id)}
                 <a
-                  href="/users/{student._id}"
+                  href="{base}/users/{student._id}"
                   class="flex items-center gap-3 rounded-lg border border-border bg-card p-3 shadow-xs transition-all duration-200 hover:border-primary/30 hover:bg-muted/50"
                 >
                   <Avatar.Root class="h-9 w-9 border border-border">

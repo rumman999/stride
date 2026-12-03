@@ -10,6 +10,7 @@
   import { toast } from 'svelte-sonner';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel.js';
 
@@ -119,7 +120,7 @@
     try {
       const problems = await client.query(api.activities.listProblems, { activityId });
       if (problems.length > 0 && problems[0].problem) {
-        goto(`/activities/${activityId}/${problems[0].problem._id}`);
+        goto(`${base}/activities/${activityId}/${problems[0].problem._id}`);
       } else {
         toast.error('This activity does not have any questions assigned yet.');
       }
@@ -134,7 +135,7 @@
   <PageHero title="Activities Hub" description="View and manage scheduled classes, exams, and performance reviews.">
     {#snippet actions()}
       {#if role === 'teacher' || role === 'admin'}
-        <Button onclick={() => goto('/activities/new')} size="lg" class="font-semibold shadow-sm">
+        <Button onclick={() => goto(base + '/activities/new')} size="lg" class="font-semibold shadow-sm">
           <PlusIcon class="mr-1.5 size-4" />
           New Activity
         </Button>
@@ -232,15 +233,15 @@
             <!-- Right Side: Action buttons -->
             <div class="flex shrink-0 flex-wrap items-center justify-end gap-2">
               {#if role === 'teacher' || role === 'admin'}
-                <Button size="lg" variant="outline" onclick={() => goto(`/activities/${activity._id}`)}>
+                <Button size="lg" variant="outline" onclick={() => goto(`${base}/activities/${activity._id}`)}>
                   <ActivityIcon class="mr-1.5 size-3.5" />
                   Status
                 </Button>
-                <Button size="lg" variant="outline" onclick={() => goto(`/activities/${activity._id}/playback`)}>
+                <Button size="lg" variant="outline" onclick={() => goto(`${base}/activities/${activity._id}/playback`)}>
                   <PlayCircleIcon class="mr-1.5 size-3.5" />
                   Playback
                 </Button>
-                <Button size="lg" variant="outline" onclick={() => goto(`/activities/${activity._id}/edit`)}>
+                <Button size="lg" variant="outline" onclick={() => goto(`${base}/activities/${activity._id}/edit`)}>
                   <PencilIcon class="mr-1.5 size-3.5" />
                   Edit
                 </Button>
@@ -252,7 +253,7 @@
                 {:else if status === 'upcoming'}
                   <Button size="lg" variant="outline" class="cursor-default" disabled>Starts Soon</Button>
                 {:else}
-                  <Button size="lg" variant="outline" onclick={() => goto(`/sections/${activity.sectionId}`)}>
+                  <Button size="lg" variant="outline" onclick={() => goto(`${base}/sections/${activity.sectionId}`)}>
                     View Performance
                   </Button>
                 {/if}

@@ -11,6 +11,7 @@
   import { useConvexClient, useQuery } from 'convex-svelte';
   import { toast } from 'svelte-sonner';
 
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Doc, Id } from '$convex/_generated/dataModel';
@@ -416,7 +417,7 @@
             {:else}
               {#each messagesQuery.data ?? [] as msg (msg._id)}
                 <div class="group relative flex items-start gap-3" id="msg-{msg._id}">
-                  <a href="/users/{msg.senderId}" class="shrink-0">
+                  <a href="{base}/users/{msg.senderId}" class="shrink-0">
                     <Avatar.Root class="h-8 w-8 border">
                       <Avatar.Image src={msg.senderAvatar ?? undefined} />
                       <Avatar.Fallback class="text-nowrap"
@@ -426,7 +427,9 @@
                   </a>
                   <div class={cn('flex flex-col gap-1.5', editingMessageId === msg._id ? 'flex-1' : 'max-w-[80%]')}>
                     <div class="flex items-baseline gap-2">
-                      <a href="/users/{msg.senderId}" class="text-sm font-semibold hover:underline">{msg.senderName}</a>
+                      <a href="{base}/users/{msg.senderId}" class="text-sm font-semibold hover:underline"
+                        >{msg.senderName}</a
+                      >
                       <span class="text-[10px] text-muted-foreground">{formatRelativeTime(msg.sentAt)}</span>
                     </div>
 

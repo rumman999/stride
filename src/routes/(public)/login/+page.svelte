@@ -8,6 +8,7 @@
   import { z } from 'zod';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
 
   import loginImage from '$lib/assets/login-image.jpg?enhanced';
@@ -78,7 +79,7 @@
         avatarUrl: res.avatarUrl,
       });
 
-      await goto('/dashboard');
+      await goto(base + '/dashboard');
     } catch (err) {
       error = err instanceof Error ? err.message : m.error_login_failed();
     } finally {
@@ -165,7 +166,7 @@
                 </Button>
               </Field>
               <div class="mt-4 text-center text-sm">
-                <a href="/forgot-password" class="underline underline-offset-4 hover:text-primary">
+                <a href="{base}/forgot-password" class="underline underline-offset-4 hover:text-primary">
                   {m.forgot_password_link()}
                 </a>
               </div>
@@ -187,12 +188,12 @@
       </Card.Root>
 
       {#snippet termsLink()}
-        <a href="/disclaimer" class="underline underline-offset-4 hover:text-primary" target="_blank"
+        <a href="{base}/disclaimer" class="underline underline-offset-4 hover:text-primary" target="_blank"
           >{m.terms_of_service()}</a
         >
       {/snippet}
       {#snippet privacyLink()}
-        <a href="/disclaimer" class="underline underline-offset-4 hover:text-primary" target="_blank"
+        <a href="{base}/disclaimer" class="underline underline-offset-4 hover:text-primary" target="_blank"
           >{m.privacy_policy()}</a
         >
       {/snippet}

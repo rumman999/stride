@@ -8,6 +8,7 @@
   import DOMPurify from 'isomorphic-dompurify';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
 
   import { PageEmpty, PageHero, PageLayout } from '$lib/components/page/index.js';
@@ -62,7 +63,7 @@
   >
     {#snippet actions()}
       {#if userRole === 'admin'}
-        <Button href="/sections/new" size="lg" class="font-semibold shadow-sm">
+        <Button href="{base}/sections/new" size="lg" class="font-semibold shadow-sm">
           <Plus class="mr-1.5 size-4" />
           Create Section
         </Button>
@@ -109,7 +110,7 @@
         ? 'Adjust your search query or clear filters to locate matches.'
         : 'No active sections are currently configured.'}
       action={userRole === 'admin' && !searchQuery
-        ? { label: 'Create Your First Section', onclick: () => goto('/sections/new') }
+        ? { label: 'Create Your First Section', onclick: () => goto(base + '/sections/new') }
         : undefined}
     />
   {:else}
@@ -166,9 +167,9 @@
           </Card.Content>
 
           <Card.Footer class="flex gap-2 border-t border-border/40 bg-muted/5 p-3">
-            <Button href="/sections/{section._id}" size="lg" class="flex-1 font-semibold">View More</Button>
+            <Button href="{base}/sections/{section._id}" size="lg" class="flex-1 font-semibold">View More</Button>
             {#if userRole === 'admin'}
-              <Button href="/sections/{section._id}/edit" variant="outline" size="icon-lg" title="Edit settings">
+              <Button href="{base}/sections/{section._id}/edit" variant="outline" size="icon-lg" title="Edit settings">
                 <Pencil class="size-3.5" />
               </Button>
             {/if}

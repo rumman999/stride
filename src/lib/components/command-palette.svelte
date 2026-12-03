@@ -26,6 +26,7 @@
   import { onMount } from 'svelte';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
 
   import * as Command from '$lib/components/ui/command/index.js';
@@ -64,7 +65,7 @@
   function handleLogout() {
     open = false;
     clearSession();
-    goto('/login');
+    goto(base + '/login');
   }
 
   const platformItems = $derived<Item[]>([
@@ -133,7 +134,7 @@
       {#each allPageItems as item (item.url)}
         <Command.Item
           onSelect={() => {
-            goto(item.url);
+            goto(base + item.url);
             open = false;
           }}
         >
@@ -159,7 +160,7 @@
 
             <Command.Item
               onSelect={() => {
-                goto(`/sections/${section._id}`);
+                goto(`${base}/sections/${section._id}`);
                 open = false;
               }}
             >
@@ -170,7 +171,7 @@
             {#if currentSession.role === 'teacher'}
               <Command.Item
                 onSelect={() => {
-                  goto(`/sections/${section._id}/cctv`);
+                  goto(`${base}/sections/${section._id}/cctv`);
                   open = false;
                 }}
               >
@@ -182,7 +183,7 @@
                 {#each activeActivities as activity (activity._id)}
                   <Command.Item
                     onSelect={() => {
-                      goto(`/activities/${activity._id}`);
+                      goto(`${base}/activities/${activity._id}`);
                       open = false;
                     }}
                   >
@@ -191,7 +192,7 @@
                   </Command.Item>
                   <Command.Item
                     onSelect={() => {
-                      goto(`/activities/${activity._id}/playback`);
+                      goto(`${base}/activities/${activity._id}/playback`);
                       open = false;
                     }}
                   >
@@ -200,7 +201,7 @@
                   </Command.Item>
                   <Command.Item
                     onSelect={() => {
-                      goto(`/activities/${activity._id}/edit`);
+                      goto(`${base}/activities/${activity._id}/edit`);
                       open = false;
                     }}
                   >
@@ -218,7 +219,7 @@
 
                 <Command.Item
                   onSelect={() => {
-                    goto(`/activities/${activity._id}`);
+                    goto(`${base}/activities/${activity._id}`);
                     open = false;
                   }}
                 >
@@ -230,7 +231,7 @@
                   {#if p.problem}
                     <Command.Item
                       onSelect={() => {
-                        goto(`/activities/${activity._id}/${p.problem!._id}`);
+                        goto(`${base}/activities/${activity._id}/${p.problem!._id}`);
                         open = false;
                       }}
                     >
@@ -252,7 +253,7 @@
         {#each recentPosts as post (post._id)}
           <Command.Item
             onSelect={() => {
-              goto(`/forum/${post._id}`);
+              goto(`${base}/forum/${post._id}`);
               open = false;
             }}
           >
@@ -265,7 +266,7 @@
             {#if chat}
               <Command.Item
                 onSelect={() => {
-                  goto(`/chat?chatId=${chat._id}`);
+                  goto(`${base}/chat?chatId=${chat._id}`);
                   open = false;
                 }}
               >

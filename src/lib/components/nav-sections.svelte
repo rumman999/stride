@@ -10,6 +10,7 @@
   import { useQuery } from 'convex-svelte';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
 
   import * as Collapsible from '$lib/components/ui/collapsible/index.js';
@@ -57,12 +58,12 @@
                     <Sidebar.MenuButton {...props} tooltipContent={section.name}>
                       <FolderOpenIcon class="size-4 shrink-0" />
                       <a
-                        href="/sections/{section._id}"
+                        href="{base}/sections/{section._id}"
                         class="flex-1 truncate hover:underline"
                         onclick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
-                          goto(`/sections/${section._id}`);
+                          goto(`${base}/sections/${section._id}`);
                         }}
                       >
                         {section.name}
@@ -86,7 +87,7 @@
                       <Sidebar.MenuSubItem>
                         <Sidebar.MenuSubButton>
                           {#snippet child({ props })}
-                            <a href="/sections/{section._id}/cctv" {...props}>
+                            <a href="{base}/sections/{section._id}/cctv" {...props}>
                               <CctvIcon class="size-3.5 shrink-0 text-sidebar-foreground/60" />
                               <span class="truncate text-xs font-semibold text-sidebar-foreground/60">CCTV Hub</span>
                             </a>
@@ -124,7 +125,7 @@
                               <Sidebar.MenuSubItem>
                                 <Sidebar.MenuSubButton>
                                   {#snippet child({ props })}
-                                    <a href="/activities/{activity._id}/{p.problem!._id}" {...props}>
+                                    <a href="{base}/activities/{activity._id}/{p.problem!._id}" {...props}>
                                       <BookOpenCheckIcon class="size-3.5 shrink-0" />
                                       <span class="truncate">{p.problem!.title}</span>
                                     </a>
@@ -139,7 +140,7 @@
                           <Sidebar.MenuSubItem>
                             <Sidebar.MenuSubButton>
                               {#snippet child({ props })}
-                                <a href="/activities/{activity._id}" {...props}>
+                                <a href="{base}/activities/{activity._id}" {...props}>
                                   <ActivityIcon class="size-3 shrink-0 text-sidebar-foreground/60" />
                                   <span class="truncate text-xs text-sidebar-foreground/60"> Status </span>
                                 </a>
@@ -149,7 +150,7 @@
                           <Sidebar.MenuSubItem>
                             <Sidebar.MenuSubButton>
                               {#snippet child({ props })}
-                                <a href="/activities/{activity._id}/playback" {...props}>
+                                <a href="{base}/activities/{activity._id}/playback" {...props}>
                                   <PlayCircleIcon class="size-3 shrink-0 text-sidebar-foreground/60" />
                                   <span class="truncate text-xs text-sidebar-foreground/60"> Playback </span>
                                 </a>
@@ -159,7 +160,7 @@
                           <Sidebar.MenuSubItem>
                             <Sidebar.MenuSubButton>
                               {#snippet child({ props })}
-                                <a href="/activities/{activity._id}/edit" {...props}>
+                                <a href="{base}/activities/{activity._id}/edit" {...props}>
                                   <PencilIcon class="size-3 shrink-0 text-sidebar-foreground/60" />
                                   <span class="truncate text-xs text-sidebar-foreground/60"> Edit </span>
                                 </a>

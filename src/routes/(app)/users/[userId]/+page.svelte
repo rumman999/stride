@@ -17,6 +17,7 @@
   import { fade } from 'svelte/transition';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel';
@@ -51,7 +52,7 @@
         userA: $session.userId,
         userB: profileQuery.data.user._id,
       });
-      goto(`/chat?chatId=${chatId}`);
+      goto(`${base}/chat?chatId=${chatId}`);
     } catch (_err) {
       toast.error('Failed to start conversation.');
     } finally {
@@ -147,7 +148,7 @@
       <p class="max-w-xs text-sm text-muted-foreground">
         The user profile you are trying to access does not exist or has been removed from Stride.
       </p>
-      <Button size="sm" onclick={() => goto('/dashboard')} class="mt-2">Return to Dashboard</Button>
+      <Button size="sm" onclick={() => goto(base + '/dashboard')} class="mt-2">Return to Dashboard</Button>
     </div>
   {:else}
     {@const profile = profileQuery.data}
@@ -219,7 +220,12 @@
           <!-- Right side: Actions -->
           <div class="flex shrink-0 items-center gap-2">
             {#if $session?.userId === profile.user._id}
-              <Button variant="outline" size="sm" onclick={() => goto('/settings')} class="gap-1.5 font-semibold">
+              <Button
+                variant="outline"
+                size="sm"
+                onclick={() => goto(base + '/settings')}
+                class="gap-1.5 font-semibold"
+              >
                 <Settings class="h-4 w-4 text-muted-foreground" />
                 Edit Profile
               </Button>
@@ -377,7 +383,9 @@
                     This user hasn't added a personal introduction, achievements, or coding bio to Stride yet.
                   </p>
                   {#if $session?.userId === profile.user._id}
-                    <Button size="sm" onclick={() => goto('/settings')} class="mt-2">Write Bio in Settings</Button>
+                    <Button size="sm" onclick={() => goto(base + '/settings')} class="mt-2"
+                      >Write Bio in Settings</Button
+                    >
                   {/if}
                 </div>
               {/if}
@@ -401,7 +409,10 @@
               {:else}
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {#each profile.sections as s (s._id)}
-                    <button onclick={() => goto(`/sections/${s._id}`)} class="w-full text-left focus:outline-none">
+                    <button
+                      onclick={() => goto(`${base}/sections/${s._id}`)}
+                      class="w-full text-left focus:outline-none"
+                    >
                       <Card.Root class="group flex h-full cursor-pointer flex-col gap-3 border border-border bg-card">
                         <Card.Content class="flex flex-col gap-3 p-5">
                           <div class="flex shrink-0 items-start gap-3">
@@ -454,7 +465,7 @@
                 {#each profile.posts as post (post._id)}
                   <Card.Root
                     class="group cursor-pointer border-border transition-all duration-200 hover:border-primary/30 hover:shadow-sm"
-                    onclick={() => goto(`/forum/${post._id}`)}
+                    onclick={() => goto(`${base}/forum/${post._id}`)}
                   >
                     <Card.Content class="flex flex-col gap-2.5 p-5">
                       <div class="flex items-center justify-between text-xs text-muted-foreground">
@@ -539,7 +550,7 @@
                 {#each profile.comments as comment (comment._id)}
                   <Card.Root
                     class="group cursor-pointer border-border transition-all duration-200 hover:border-primary/30 hover:shadow-sm"
-                    onclick={() => goto(`/forum/${comment.postId}`)}
+                    onclick={() => goto(`${base}/forum/${comment.postId}`)}
                   >
                     <Card.Content class="flex flex-col gap-2.5 p-5">
                       <!-- Comment Header -->

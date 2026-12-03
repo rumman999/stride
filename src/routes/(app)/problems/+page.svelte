@@ -7,6 +7,7 @@
   import { useQuery } from 'convex-svelte';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
 
   import { FilterTabs, PageEmpty, PageHero, PageLayout } from '$lib/components/page/index.js';
@@ -72,7 +73,7 @@
   >
     {#snippet actions()}
       {#if $session && ($session.role === 'teacher' || $session.role === 'admin')}
-        <Button onclick={() => goto('/problems/new')} size="lg" class="font-semibold shadow-sm">
+        <Button onclick={() => goto(base + '/problems/new')} size="lg" class="font-semibold shadow-sm">
           <Plus class="size-4" /> Create Problem
         </Button>
       {/if}
@@ -145,12 +146,12 @@
             </div>
           </Card.Header>
           <Card.Footer class="flex items-center justify-between gap-2 border-t border-border/40 bg-muted/5 p-3">
-            <Button size="lg" class="flex-1 font-semibold" onclick={() => goto(`/problems/${problem._id}`)}>
+            <Button size="lg" class="flex-1 font-semibold" onclick={() => goto(`${base}/problems/${problem._id}`)}>
               View Details
             </Button>
             {#if canManage(problem.createdBy)}
               <div class="flex items-center gap-1">
-                <Button href="/problems/{problem._id}/edit" variant="outline" size="icon-lg" title="Edit problem">
+                <Button href="{base}/problems/{problem._id}/edit" variant="outline" size="icon-lg" title="Edit problem">
                   <Pencil class="size-3.5" />
                 </Button>
               </div>

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { base } from '$app/paths';
+
   import * as Sidebar from '$lib/components/ui/sidebar/index.js';
 
   let {
@@ -23,7 +25,7 @@
       <Sidebar.MenuItem>
         <Sidebar.MenuButton tooltipContent={item.title}>
           {#snippet child({ props })}
-            <a href={item.url} {...props}>
+            <a href={base + item.url} {...props}>
               <item.icon class="size-4" />
               <span>{item.title}</span>
               {#if item.badge}

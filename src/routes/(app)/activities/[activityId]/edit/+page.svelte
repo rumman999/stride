@@ -12,6 +12,7 @@
   import { toast } from 'svelte-sonner';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { page } from '$app/state';
   import { api } from '$convex/_generated/api.js';
   import type { Id } from '$convex/_generated/dataModel.js';
@@ -36,7 +37,7 @@
   onMount(() => {
     if ($session && $session.role !== 'teacher' && $session.role !== 'admin') {
       toast.error('Only teachers and admins can edit activities.');
-      goto('/dashboard');
+      goto(base + '/dashboard');
     }
   });
 
@@ -149,7 +150,7 @@
       toast.success('Activity settings updated successfully!', {
         description: 'Title, schedule, and type have been saved.',
       });
-      goto(`/activities/${activityId}`);
+      goto(`${base}/activities/${activityId}`);
     } catch (_err) {
       toast.error('Failed to update activity settings.');
     } finally {
@@ -165,7 +166,7 @@
       toast.success('Activity deleted successfully.', {
         description: 'All associated questions and student submissions have been detached.',
       });
-      goto(`/sections/${activity.sectionId}`);
+      goto(`${base}/sections/${activity.sectionId}`);
     } catch (_err) {
       toast.error('Failed to delete activity.');
     } finally {

@@ -8,6 +8,7 @@
   import { toast } from 'svelte-sonner';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
 
   import Tiptap from '$lib/components/editor/Tiptap.svelte';
@@ -99,7 +100,7 @@
       toast.success('Section created, instructor assigned, and student roster enrolled successfully!', {
         description: `"${name.trim()}" is now ready for activities and resources.`,
       });
-      goto(`/sections/${sectionId}`);
+      goto(`${base}/sections/${sectionId}`);
     } catch (_e) {
       toast.error('Failed to create section.');
     } finally {
@@ -119,7 +120,7 @@
         >
       </Card.Header>
       <Card.Content class="pt-4">
-        <Button href="/sections" variant="outline" class="border-border text-xs font-semibold">
+        <Button href="{base}/sections" variant="outline" class="border-border text-xs font-semibold">
           Return to Sections List
         </Button>
       </Card.Content>
@@ -364,7 +365,7 @@
       <!-- Footer Buttons -->
       <div class="flex items-center justify-end gap-3 border-t border-border/30 bg-muted/5 py-4">
         <Button
-          href="/sections"
+          href="{base}/sections"
           variant="outline"
           class="h-9 border-border text-xs font-semibold"
           disabled={isSubmitting}

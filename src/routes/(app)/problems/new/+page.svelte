@@ -9,6 +9,7 @@
   import { z } from 'zod';
 
   import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
   import { api } from '$convex/_generated/api.js';
 
   import Tiptap from '$lib/components/editor/Tiptap.svelte';
@@ -127,7 +128,7 @@
       toast.success('Problem created successfully!', {
         description: `"${title.trim()}" has been added to your problem library.`,
       });
-      goto(`/problems/${problemId}`);
+      goto(`${base}/problems/${problemId}`);
     } catch (_err) {
       toast.error('Failed to create problem.');
     } finally {
@@ -321,7 +322,7 @@
         <Button
           type="button"
           variant="ghost"
-          onclick={() => goto('/problems')}
+          onclick={() => goto(base + '/problems')}
           disabled={isSubmitting}
           class="cursor-pointer"
         >
