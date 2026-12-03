@@ -38,3 +38,5 @@ project.inlang/cache/
 
 # --- Browser Binaries ---
 /ms-playwright/
+# Demo-only stand-in for the generated Convex API (frontend-only build)
+!/src/lib/demo/convex/_generated/
