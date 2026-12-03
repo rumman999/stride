@@ -12,14 +12,18 @@ import { defineConfig } from 'vitest/config';
 // API import is redirected in svelte.config.js.
 const isStaticDemo = process.env.DEMO_STATIC === '1';
 
+const demoFile = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+
 export default defineConfig({
+  define: {
+    __DEMO__: JSON.stringify(isStaticDemo),
+  },
   resolve: {
     alias: isStaticDemo
       ? [
-          {
-            find: /^convex-svelte$/,
-            replacement: fileURLToPath(new URL('./src/lib/demo/convex-shim.svelte.ts', import.meta.url)),
-          },
+          { find: /^convex-svelte$/, replacement: demoFile('./src/lib/demo/convex-shim.svelte.ts') },
+          // The real Convex function modules import their wrappers from ./_generated/server.
+          { find: /^\.\/_generated\/server$/, replacement: demoFile('./src/lib/demo/server-shim.ts') },
         ]
       : [],
   },
