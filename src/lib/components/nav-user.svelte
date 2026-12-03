@@ -4,6 +4,7 @@
   import GlobeIcon from '@lucide/svelte/icons/globe';
   import LogOutIcon from '@lucide/svelte/icons/log-out';
   import MoonIcon from '@lucide/svelte/icons/moon';
+  import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
   import SettingsIcon from '@lucide/svelte/icons/settings';
   import SunIcon from '@lucide/svelte/icons/sun';
   import UserIcon from '@lucide/svelte/icons/user';
@@ -27,6 +28,14 @@
   function handleLogout() {
     clearSession();
     goto(base + '/login');
+  }
+
+  // Demo builds only: clears the browser-saved demo data and reloads. Loaded on demand so the
+  // real build never includes the demo engine.
+  async function resetDemoData() {
+    if (!__DEMO__) return;
+    const { resetDemoData: reset } = await import('$lib/demo/reset');
+    reset();
   }
 
   function curtain() {
@@ -155,6 +164,12 @@
             <SettingsIcon />
             Settings
           </DropdownMenu.Item>
+          {#if __DEMO__}
+            <DropdownMenu.Item onclick={() => resetDemoData()}>
+              <RotateCcwIcon />
+              Reset demo data
+            </DropdownMenu.Item>
+          {/if}
         </DropdownMenu.Group>
         <DropdownMenu.Separator />
         <DropdownMenu.Group>
